@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilal AI - Yapay Zeka Asistanı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sol Menü -->
+        <div class="sidebar">
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="sidebar-header">
+                <h1>Bilal AI</h1>
+            </div>
+            <div class="menu-items">
+                <div class="menu-item active" data-feature="chat">
+                    <span class="icon">💬</span>
+                    <span>Sohbet</span>
+                </div>
+                <div class="menu-item" data-feature="image">
+                    <span class="icon">🎨</span>
+                    <span>Görsel Üret</span>
+                </div>
+                <div class="menu-item" data-feature="code">
+                    <span class="icon">💻</span>
+                    <span>Kod Yardımı</span>
+                </div>
+                <div class="menu-item" data-feature="analyze">
+                    <span class="icon">📊</span>
+                    <span>Analiz Et</span>
+                </div>
+            </div>
+            <div class="new-chat-btn">
+                <button onclick="newChat()">+ Yeni Sohbet</button>
+            </div>
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <span>🌙</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ana İçerik -->
+        <div class="main-content">
+            <!-- Sohbet Alanı -->
+            <div class="chat-container" id="chatContainer">
+                <div class="messages" id="messages">
+                    <div class="welcome-message">
+                        <h2>👋 Merhaba! Bilal AI'ye Hoş Geldiniz</h2>
+                        <p>Size nasıl yardımcı olabilirim?</p>
+                        <div class="quick-actions">
+                            <button onclick="quickAction('Merhaba, nasılsın?')">👋 Selamla</button>
+                            <button onclick="quickAction('Bana bir şaka anlat')">😄 Şaka Yap</button>
+                            <button onclick="quickAction('Bugün hava nasıl olur?')">🌤️ Hava</button>
+                            <button onclick="quickAction('Yazılım geliştirme hakkında bilgi ver')">💻 Yazılım</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Alanı -->
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea id="userInput" placeholder="Buraya yazın veya + tuşuna basarak dosya/fotoğraf ekleyin..." rows="1"></textarea>
+                        <div class="input-actions">
+                            <button class="action-btn camera-btn" id="cameraBtn" title="Kamera">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                    <circle cx="12" cy="13" r="4"></circle>
+                                </svg>
+                            </button>
+                            <button class="action-btn file-btn" id="fileBtn" title="Dosya">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                                    <polyline points="13 2 13 9 20 9"></polyline>
+                                </svg>
+                            </button>
+                            <button class="action-btn send-btn" id="sendBtn" title="Gönder">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="file-preview" id="filePreview"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gizli Input Alanları -->
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;">
+    <input type="file" id="fileInput" accept="*" style="display:none;">
+
+    <script src="script.js"></script>
+</body>
+</html>
